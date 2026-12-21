@@ -1,0 +1,17 @@
+{
+    "java.import.maven.enabled": true,
+    "java.import.maven.offline.enabled": true,
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.debug.settings.onBuildFailureProceed": false,
+    "java.inlayHints.parameterNames.enabled": "none",
+    "cSpell.enabled": false,
+    "explorer.compactFolders": false,
+    "explorer.excludeGitIgnore": true,
+    "files.exclude": {
+        "**/target": true,
+        "**/.tools": true,
+        "**/*.class": true,
+        "**/.vscode": true,
+        "**/.git": true
+    }
+}

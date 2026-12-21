@@ -1,0 +1,16 @@
+<%@ page pageEncoding="UTF-8" contentType="text/html; charset=UTF-8" %>
+</div>
+            <footer class="gf-footer">
+                <span>GYMFLOW</span>
+                <span>TRAIN HARD. STAY CONSISTENT.</span>
+            </footer>
+        </main>
+    </div>
+    <script>
+        document.addEventListener("pointermove", function (event) {
+            document.documentElement.style.setProperty("--pointer-x", event.clientX + "px");
+            document.documentElement.style.setProperty("--pointer-y", event.clientY + "px");
+        }, { passive: true });
+    </script>
+</body>
+</html>

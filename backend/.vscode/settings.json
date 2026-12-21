@@ -1,0 +1,6 @@
+{
+    "java.import.maven.enabled": true,
+    "java.import.maven.offline.enabled": true,
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "cSpell.enabled": false
+}

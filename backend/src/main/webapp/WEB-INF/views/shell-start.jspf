@@ -1,0 +1,74 @@
+<%@ page pageEncoding="UTF-8" contentType="text/html; charset=UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GymFlow · <c:out value="${pageTitle}" /></title>
+    <link
+        href="${pageContext.request.contextPath}/assets/gymflow.css?v=42"
+        rel="stylesheet" />
+</head>
+<body class="gf-app ${sessionScope.userRole eq 'CLIENT' ? 'gf-client-app' : ''}">
+    <div class="gf-shell">
+        <aside class="gf-sidebar">
+            <a
+                class="gf-brand"
+                href="${pageContext.request.contextPath}${sessionScope.userRole eq 'CLIENT' ? '/client' : '/admin'}">
+                <span class="gf-brand-mark">G<span>F</span></span>
+                <span>GYM<span>FLOW</span><small>MEMBER CONTROL</small></span>
+            </a>
+
+            <div class="gf-nav-label">MANAGEMENT</div>
+            <c:choose>
+                <c:when test="${sessionScope.userRole eq 'CLIENT'}">
+                    <a class="gf-nav-link" href="${pageContext.request.contextPath}/client">Mon espace</a>
+                    <a class="gf-nav-link" href="${pageContext.request.contextPath}/client/profil">Mon profil</a>
+                    <a class="gf-nav-link" href="${pageContext.request.contextPath}/client/abonnement">Mon abonnement</a>
+                </c:when>
+                <c:otherwise>
+                    <a class="gf-nav-link" href="${pageContext.request.contextPath}/admin">Tableau de bord</a>
+                    <a class="gf-nav-link" href="${pageContext.request.contextPath}/membres">Adhérents</a>
+                    <a class="gf-nav-link" href="${pageContext.request.contextPath}/utilisateurs">Utilisateurs</a>
+                </c:otherwise>
+            </c:choose>
+
+            <div class="gf-sidebar-bottom">
+                <div class="gf-avatar">
+                    <c:choose>
+                        <c:when test="${not empty sessionScope.userName}">
+                            <c:out value="${sessionScope.userName.substring(0, 1)}" />
+                        </c:when>
+                        <c:otherwise>G</c:otherwise>
+                    </c:choose>
+                </div>
+                <div class="gf-user-meta">
+                    <b><c:out value="${sessionScope.userName}" /></b>
+                    <small><c:out value="${sessionScope.userRole eq 'CLIENT' ? 'MEMBRE GYMFLOW' : 'GYMFLOW MANAGER'}" /></small>
+                </div>
+                <form action="${pageContext.request.contextPath}/logout" method="post">
+                    <button class="gf-logout" type="submit" title="Déconnexion">↗</button>
+                </form>
+            </div>
+        </aside>
+
+        <main class="gf-main">
+            <header class="gf-topbar">
+                <div>
+                    <span class="gf-top-kicker">GYMFLOW / <c:out value="${pageTitle}" /></span>
+                    <h1><c:out value="${pageTitle}" /></h1>
+                </div>
+                <div class="gf-top-status">
+                    <i></i> STUDIO EN LIGNE
+                    <span class="gf-avatar gf-avatar-small">
+                        <c:choose>
+                            <c:when test="${not empty sessionScope.userName}">
+                                <c:out value="${sessionScope.userName.substring(0, 1)}" />
+                            </c:when>
+                            <c:otherwise>G</c:otherwise>
+                        </c:choose>
+                    </span>
+                </div>
+            </header>
+            <div class="gf-content">

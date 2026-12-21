@@ -1,0 +1,9 @@
+USE gymflow_db;
+
+ALTER TABLE users
+  ADD COLUMN user_role ENUM('ADMIN','CLIENT') NOT NULL DEFAULT 'ADMIN';
+
+ALTER TABLE users
+  ADD COLUMN membre_id INT NULL UNIQUE,
+  ADD CONSTRAINT fk_users_membre
+    FOREIGN KEY (membre_id) REFERENCES membres(id) ON DELETE CASCADE;
