@@ -36,8 +36,6 @@ pro1java/
 
 `backend/target` est créé automatiquement par Maven pendant la compilation. Il ne contient pas le code source; VS Code le masque dans l'explorateur.
 
-La répartition détaillée de la présentation entre les quatre personnes est dans [`documentation/repartition-4-personnes.md`](documentation/repartition-4-personnes.md).
-
 ## Base de données
 
 Pour une nouvelle installation, importer `database/gymflow_db.sql` dans phpMyAdmin. La base s'appelle `gymflow_db`.
